@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucky Draw</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div>
+          <h1>LUCKY<span>DRAW</span></h1>
+          <p>RANDOM PICKER</p>
+        </div>
+      </div>
+      <div class="status">
+        <span class="status-dot"></span> READY
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">✦ THE MOMENT OF LUCK</p>
+        <h2>Who's the lucky one?</h2>
+        <p class="subtitle">Choose your mode. Let fate decide.</p>
+      </section>
+
+      <section class="mode-selector">
+        <button class="mode-btn active" data-mode="picker">
+          <span>✦</span>
+          <div>
+            <strong>Name Picker</strong>
+            <small>Random name selection</small>
+          </div>
+        </button>
+        <button class="mode-btn" data-mode="roulette">
+          <span>◉</span>
+          <div>
+            <strong>Roulette</strong>
+            <small>Spin the lucky wheel</small>
+          </div>
+        </button>
+      </section>
+
+      <div class="dashboard">
+        <section class="panel participants">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">01 / PARTICIPANTS</p>
+              <h3>Daftar Peserta</h3>
+            </div>
+            <span class="count" id="participantCount">0</span>
+          </div>
+
+          <form id="participantForm">
+            <input id="nameInput" type="text"
+              placeholder="Masukkan nama peserta..."
+              autocomplete="off">
+            <button class="add-btn" type="submit">+</button>
+          </form>
+
+          <div class="bulk-input">
+            <textarea id="bulkInput"
+              placeholder="Masukkan banyak nama sekaligus, satu nama per baris..."></textarea>
+            <button id="importBtn" class="secondary-btn">Import Nama</button>
+          </div>
+
+          <div class="participant-list" id="participantList">
+            <div class="empty">Belum ada peserta.</div>
+          </div>
+
+          <button id="clearBtn" class="clear-btn">
+            Hapus Semua Peserta
+          </button>
+        </section>
+
+        <section class="panel draw-panel">
+          <div class="mode-content" id="pickerMode">
+            <p class="section-label">02 / NAME PICKER</p>
+
+            <div class="picker-display">
+              <div class="sparkle">✦</div>
+              <p class="display-label" id="pickerLabel">READY TO PICK</p>
+              <div class="winner-name" id="winnerName">???</div>
+              <p class="display-caption" id="pickerCaption">
+                Your lucky moment starts here.
+              </p>
+            </div>
+
+            <div class="picker-actions">
+              <button id="startBtn" class="start-btn">▶ START DRAW</button>
+              <button id="stopBtn" class="stop-btn" disabled>STOP</button>
+            </div>
+          </div>
+
+          <div class="mode-content hidden" id="rouletteMode">
+            <p class="section-label">02 / ROULETTE WHEEL</p>
+
+            <div class="wheel-container">
+              <div class="wheel-pointer"></div>
+              <canvas id="wheelCanvas" width="600" height="600"></canvas>
+            </div>
+
+            <div class="wheel-caption" id="wheelCaption">
+              Ready to spin?
+            </div>
+
+            <button id="spinBtn" class="start-btn spin-btn">
+              ◉ SPIN THE WHEEL
+            </button>
+          </div>
+
+          <div class="picker-info">
+            <span>MODE: <strong id="modeInfo">NAME PICKER</strong></span>
+            <span id="remainingInfo">0 PARTICIPANTS LEFT</span>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel history">
+        <div class="panel-heading">
+          <div>
+            <p class="section-label">03 / RESULTS</p>
+            <h3>Winner History</h3>
+          </div>
+          <button id="resetWinnersBtn" class="secondary-btn">
+            Reset History
+          </button>
+        </div>
+        <div id="winnerHistory" class="history-list">
+          <div class="empty">Belum ada pemenang.</div>
+        </div>
+      </section>
+
+      <footer>
+        <p>LUCKY DRAW © 2026</p>
+        <p>HOME MADE <span>✦</span></p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
