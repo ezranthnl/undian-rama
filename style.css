@@ -2,12 +2,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg: #09090d;
-  --panel: #12121a;
-  --border: #242432;
-  --purple: #9065ff;
-  --text: #f5f3ff;
-  --muted: #858397;
+  --bg: #f5f5f5;
+  --panel: #ffffff;
+  --border: #e5e5e5;
+  --accent: #111111;
+  --accent-hover: #333333;
+  --text: #171717;
+  --muted: #888888;
 }
 
 * {
@@ -48,8 +49,8 @@ body {
   height: 42px;
   display: grid;
   place-items: center;
-  background: #201737;
-  color: var(--purple);
+  background: #111111;
+  color: white;
   border-radius: 12px;
   font-size: 24px;
 }
@@ -60,7 +61,7 @@ body {
 }
 
 .brand h1 span {
-  color: var(--purple);
+  color: #777777;
 }
 
 .brand p, .status, footer {
@@ -79,8 +80,7 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #55db9a;
-  box-shadow: 0 0 10px #55db9a;
+  background: #22a06b;
 }
 
 main {
@@ -93,7 +93,7 @@ main {
 }
 
 .eyebrow, .section-label {
-  color: var(--purple);
+  color: #777777;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -124,19 +124,20 @@ main {
   align-items: center;
   gap: 13px;
   text-align: left;
-  background: var(--panel);
+  background: white;
   border: 1px solid var(--border);
-  color: white;
+  color: var(--text);
   border-radius: 12px;
   padding: 14px 20px;
   cursor: pointer;
   min-width: 190px;
   font-family: inherit;
+  transition: .2s ease;
 }
 
 .mode-btn > span {
   font-size: 24px;
-  color: var(--purple);
+  color: #111111;
 }
 
 .mode-btn strong {
@@ -152,9 +153,8 @@ main {
 }
 
 .mode-btn.active {
-  border-color: var(--purple);
-  background: #201936;
-  box-shadow: 0 0 20px #9065ff12;
+  border-color: #111111;
+  background: #f0f0f0;
 }
 
 /* LAYOUT */
@@ -170,6 +170,7 @@ main {
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 25px;
+  box-shadow: 0 4px 20px #00000005;
 }
 
 .panel-heading {
@@ -185,8 +186,8 @@ main {
 }
 
 .count {
-  background: #252039;
-  color: #b69bff;
+  background: #eeeeee;
+  color: #222222;
   padding: 8px 13px;
   border-radius: 9px;
   font-size: 13px;
@@ -201,9 +202,9 @@ main {
 
 input, textarea {
   width: 100%;
-  background: #0c0c13;
+  background: #fafafa;
   border: 1px solid var(--border);
-  color: white;
+  color: #111111;
   padding: 13px;
   border-radius: 9px;
   outline: none;
@@ -211,11 +212,12 @@ input, textarea {
 }
 
 input:focus, textarea:focus {
-  border-color: var(--purple);
+  border-color: #888888;
+  background: white;
 }
 
 .add-btn {
-  background: var(--purple);
+  background: #111111;
   border: none;
   color: white;
   border-radius: 9px;
@@ -235,9 +237,9 @@ textarea {
 }
 
 .secondary-btn {
-  background: #201b30;
-  color: #c4afff;
-  border: 1px solid #39304e;
+  background: #f5f5f5;
+  color: #222222;
+  border: 1px solid var(--border);
   padding: 10px 13px;
   border-radius: 8px;
   cursor: pointer;
@@ -262,7 +264,7 @@ textarea {
 .participant-item button {
   border: none;
   background: transparent;
-  color: #e87979;
+  color: #888888;
   cursor: pointer;
   font-size: 16px;
 }
@@ -277,9 +279,9 @@ textarea {
 .clear-btn {
   width: 100%;
   margin-top: 18px;
-  background: transparent;
-  border: 1px solid #453038;
-  color: #e68b98;
+  background: white;
+  border: 1px solid #dddddd;
+  color: #555555;
   padding: 11px;
   border-radius: 8px;
   cursor: pointer;
@@ -298,8 +300,8 @@ textarea {
 
 .picker-display {
   min-height: 290px;
-  background: radial-gradient(ellipse at center, #282044, #14131e 55%, #0c0c13);
-  border: 1px solid #39304f;
+  background: linear-gradient(145deg, #ffffff, #f1f1f1);
+  border: 1px solid var(--border);
   border-radius: 14px;
   margin: 20px 0;
   display: flex;
@@ -312,12 +314,12 @@ textarea {
 
 .sparkle {
   font-size: 24px;
-  color: var(--purple);
+  color: #111111;
   margin-bottom: 15px;
 }
 
 .display-label {
-  color: #b9a5ed;
+  color: #777777;
   font-size: 10px;
   letter-spacing: 2px;
 }
@@ -328,8 +330,7 @@ textarea {
   text-align: center;
   margin: 20px 0;
   overflow-wrap: anywhere;
-  color: white;
-  text-shadow: 0 0 30px #9065ff66;
+  color: #111111;
 }
 
 .winner-name.spinning {
@@ -361,17 +362,17 @@ textarea {
   cursor: pointer;
   font-family: inherit;
   letter-spacing: 1px;
+  transition: .2s ease;
 }
 
 .start-btn {
-  background: linear-gradient(110deg, #8053ed, #a078ff);
+  background: #111111;
   color: white;
-  box-shadow: 0 5px 25px #8053ed33;
 }
 
 .stop-btn {
-  background: #292431;
-  color: white;
+  background: #eeeeee;
+  color: #111111;
 }
 
 .stop-btn:disabled, .start-btn:disabled {
@@ -398,8 +399,8 @@ textarea {
   margin: 15px auto 10px;
   padding: 10px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #a078ff, #33204f, #9065ff);
-  box-shadow: 0 0 35px #9065ff30;
+  background: linear-gradient(135deg, #222222, #aaaaaa, #333333);
+  box-shadow: 0 5px 25px #00000012;
 }
 
 #wheelCanvas {
@@ -419,13 +420,13 @@ textarea {
   height: 0;
   border-left: 17px solid transparent;
   border-right: 17px solid transparent;
-  border-top: 35px solid #f5eaff;
-  filter: drop-shadow(0 3px 5px #000);
+  border-top: 35px solid #111111;
+  filter: drop-shadow(0 3px 5px #00000022);
 }
 
 .wheel-caption {
   text-align: center;
-  color: #c4afff;
+  color: #555555;
   font-size: 12px;
   margin: 15px 0;
   min-height: 17px;
@@ -450,15 +451,15 @@ textarea {
   display: flex;
   align-items: center;
   gap: 9px;
-  background: #201a30;
-  border: 1px solid #39304e;
+  background: #f5f5f5;
+  border: 1px solid var(--border);
   border-radius: 9px;
   padding: 12px 15px;
   font-size: 12px;
 }
 
 .winner-item span {
-  color: var(--purple);
+  color: #111111;
 }
 
 footer {
@@ -468,11 +469,11 @@ footer {
 }
 
 footer span {
-  color: var(--purple);
+  color: #111111;
 }
 
 button:hover:not(:disabled) {
-  filter: brightness(1.15);
+  filter: brightness(.92);
 }
 
 @media (max-width: 750px) {
